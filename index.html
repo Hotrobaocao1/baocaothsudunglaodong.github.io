@@ -65,28 +65,38 @@
             }
         }
     </style>
+    <style>
+        /* Header phối màu hồng nhạt (C1) */
+        .hdr-c1 { background: #FAF0EF; border-color: #1E3A8A; }
+        .hdr-c1-logo { background: #1E3A8A; border: 1px solid #1E3A8A; }
+        .hdr-c1-title { color: #1E3A8A; }
+        .hdr-btn { background: #FFFFFF !important; color: #1E3A8A !important; border: 1px solid #E3CFCC !important; }
+        .hdr-btn:hover { background: #EEF3FC !important; border-color: #C9D7F0 !important; }
+        .hdr-btn-primary { background: #1E3A8A !important; color: #FFFFFF !important; border: 1px solid #1E3A8A !important; }
+        .hdr-btn-primary:hover { background: #172E6E !important; }
+    </style>
 </head>
 <body class="min-h-screen flex flex-col text-slate-800 antialiased">
 
     <!-- Header phong cách Cổng dịch vụ công Quốc gia -->
-    <header class="bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 text-white shadow-lg relative border-b-4 border-yellow-500">
+    <header class="hdr-c1 text-slate-800 shadow-md relative border-b-4">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div class="flex items-center space-x-4 md:flex-1 min-w-0">
-                    <div class="w-13 h-13 p-2.5 bg-white/10 rounded-2xl backdrop-blur-md border border-white/20 shadow-inner flex items-center justify-center text-yellow-400 text-2xl flex-shrink-0">
+                    <div class="w-13 h-13 p-2.5 hdr-c1-logo rounded-2xl shadow-inner flex items-center justify-center text-yellow-400 text-2xl flex-shrink-0">
                         <i class="fa-solid fa-landmark-flag"></i>
                     </div>
                     <div>
-                        <h1 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+                        <h1 class="text-xl sm:text-2xl font-extrabold hdr-c1-title tracking-tight">
                             Tra Cứu Thông Tin Sở Nội Vụ Các Tỉnh, Thành Phố
                         </h1>
                         <div class="mt-1 flex items-center gap-2">
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-400/20 text-yellow-300 border border-yellow-400/30">
-                                <i class="fa-solid fa-certificate text-yellow-400"></i>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white text-amber-700 border border-amber-300">
+                                <i class="fa-solid fa-certificate text-amber-500"></i>
                                 Đức Tùng CKS - HĐĐT
                             </span>
-                            <a href="tel:0904594883" class="inline-flex items-center gap-1 text-xs font-bold text-white hover:text-yellow-300 transition-colors">
-                                <i class="fa-solid fa-phone-volume text-emerald-400"></i>
+                            <a href="tel:0904594883" class="inline-flex items-center gap-1 text-xs font-bold hdr-c1-title hover:text-red-600 transition-colors">
+                                <i class="fa-solid fa-phone-volume text-emerald-600"></i>
                                 Hotline: 0904 594 883
                             </a>
                         </div>
@@ -95,8 +105,8 @@
 
                 <div class="flex flex-wrap items-center gap-2 self-start md:self-auto md:ml-auto md:max-w-[60%] lg:max-w-none lg:w-[960px] lg:flex-none no-print">
                     <div class="relative" id="laoDongWrap">
-                        <button type="button" onclick="toggleLaoDongMenu(event)" id="laoDongBtn" class="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg ring-1 ring-white/30 transition duration-200 active:scale-95" title="Báo cáo tình hình sử dụng lao động" aria-haspopup="true" aria-expanded="false">
-                            <i class="fa-solid fa-folder-open text-yellow-300"></i>
+                        <button type="button" onclick="toggleLaoDongMenu(event)" id="laoDongBtn" class="inline-flex items-center gap-2 hdr-btn text-sm font-medium px-4 py-2.5 rounded-xl shadow-sm transition duration-200 active:scale-95" title="Báo cáo tình hình sử dụng lao động" aria-haspopup="true" aria-expanded="false">
+                            <i class="fa-solid fa-folder-open text-amber-500"></i>
                             <span>1. Báo cáo tình hình sử dụng lao động</span>
                             <i class="fa-solid fa-chevron-down text-[10px] transition-transform" id="laoDongChevron"></i>
                         </button>
@@ -123,45 +133,45 @@
                             </button>
                         </div>
                     </div>
-                    <button type="button" onclick="openBaoCaoModal(1)" class="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-700 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow transition duration-200 active:scale-95" title="BÁO CÁO THÔNG BÁO VỀ TÌNH HÌNH BIẾN ĐỘNG LAO ĐỘNG">
+                    <button type="button" onclick="openBaoCaoModal(1)" class="inline-flex items-center gap-2 hdr-btn text-sm font-medium px-4 py-2.5 rounded-xl shadow-sm transition duration-200 active:scale-95" title="BÁO CÁO THÔNG BÁO VỀ TÌNH HÌNH BIẾN ĐỘNG LAO ĐỘNG">
                         <i class="fa-solid fa-folder-open"></i>
                         <span>2. Báo cáo biến động lao động</span>
                     </button>
-                    <button type="button" onclick="openBaoCaoModal(2)" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow transition duration-200 active:scale-95" title="BÁO CÁO CÔNG TÁC AN TOÀN VỆ SINH LAO ĐỘNG">
+                    <button type="button" onclick="openBaoCaoModal(2)" class="inline-flex items-center gap-2 hdr-btn text-sm font-medium px-4 py-2.5 rounded-xl shadow-sm transition duration-200 active:scale-95" title="BÁO CÁO CÔNG TÁC AN TOÀN VỆ SINH LAO ĐỘNG">
                         <i class="fa-solid fa-folder-open"></i>
                         <span>3. Báo cáo an toàn vệ sinh lao động</span>
                     </button>
-                    <button type="button" onclick="openBaoCaoModal(3)" class="inline-flex items-center gap-2 bg-rose-600 hover:bg-rose-700 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow transition duration-200 active:scale-95" title="BÁO CÁO TỔNG HỢP TÌNH HÌNH TAI NẠN LAO ĐỘNG">
+                    <button type="button" onclick="openBaoCaoModal(3)" class="inline-flex items-center gap-2 hdr-btn text-sm font-medium px-4 py-2.5 rounded-xl shadow-sm transition duration-200 active:scale-95" title="BÁO CÁO TỔNG HỢP TÌNH HÌNH TAI NẠN LAO ĐỘNG">
                         <i class="fa-solid fa-folder-open"></i>
                         <span>4. Báo cáo tai nạn lao động</span>
                     </button>
-                    <button type="button" onclick="openBaoCaoModal(4)" class="inline-flex items-center gap-2 bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow transition duration-200 active:scale-95" title="BÁO CÁO Y TẾ LAO ĐỘNG CỦA CƠ SỞ LAO ĐỘNG">
+                    <button type="button" onclick="openBaoCaoModal(4)" class="inline-flex items-center gap-2 hdr-btn text-sm font-medium px-4 py-2.5 rounded-xl shadow-sm transition duration-200 active:scale-95" title="BÁO CÁO Y TẾ LAO ĐỘNG CỦA CƠ SỞ LAO ĐỘNG">
                         <i class="fa-solid fa-folder-open"></i>
                         <span>5. Báo cáo y tế lao động</span>
                     </button>
-                    <button type="button" onclick="openBaoCaoModal(5)" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow transition duration-200 active:scale-95" title="BÁO CÁO TÌNH HÌNH HOẠT ĐỘNG CHO THUÊ LẠI LAO ĐỘNG">
+                    <button type="button" onclick="openBaoCaoModal(5)" class="inline-flex items-center gap-2 hdr-btn text-sm font-medium px-4 py-2.5 rounded-xl shadow-sm transition duration-200 active:scale-95" title="BÁO CÁO TÌNH HÌNH HOẠT ĐỘNG CHO THUÊ LẠI LAO ĐỘNG">
                         <i class="fa-solid fa-folder-open"></i>
                         <span>6. Báo cáo cho thuê lại lao động</span>
                     </button>
-                    <button type="button" onclick="openBaoCaoModal(6)" class="inline-flex items-center gap-2 bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow transition duration-200 active:scale-95" title="BÁO CÁO TÌNH HÌNH THAM GIA BẢO HIỂM THẤT NGHIỆP NĂM 2026">
+                    <button type="button" onclick="openBaoCaoModal(6)" class="inline-flex items-center gap-2 hdr-btn text-sm font-medium px-4 py-2.5 rounded-xl shadow-sm transition duration-200 active:scale-95" title="BÁO CÁO TÌNH HÌNH THAM GIA BẢO HIỂM THẤT NGHIỆP NĂM 2026">
                         <i class="fa-solid fa-folder-open"></i>
                         <span>7. Báo cáo bảo hiểm thất nghiệp 2026</span>
                     </button>
-                    <button type="button" onclick="openThienTaiModal()" class="inline-flex items-center gap-2 bg-lime-600 hover:bg-lime-700 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow transition duration-200 active:scale-95" title="Nộp Quỹ Phòng Chống Thiên Tai">
+                    <button type="button" onclick="openThienTaiModal()" class="inline-flex items-center gap-2 hdr-btn text-sm font-medium px-4 py-2.5 rounded-xl shadow-sm transition duration-200 active:scale-95" title="Nộp Quỹ Phòng Chống Thiên Tai">
                         <i class="fa-solid fa-folder-open"></i>
                         <span>8. Nộp Quỹ Phòng Chống Thiên Tai</span>
                     </button>
-                    <button onclick="openMauBieuModal()" class="inline-flex items-center gap-2 bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow transition duration-200 active:scale-95" title="Tải mẫu biểu các báo cáo">
+                    <button onclick="openMauBieuModal()" class="inline-flex items-center gap-2 hdr-btn text-sm font-medium px-4 py-2.5 rounded-xl shadow-sm transition duration-200 active:scale-95" title="Tải mẫu biểu các báo cáo">
                         <i class="fa-solid fa-file-excel"></i>
                         <span>Tải mẫu biểu các báo cáo</span>
                     </button>
-                    <a href="https://zalo.me/g/1eahrfloxz66ohutpvlm" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow transition duration-200 active:scale-95" title="Tham gia Nhóm Zalo">
+                    <a href="https://zalo.me/g/1eahrfloxz66ohutpvlm" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hdr-btn text-sm font-medium px-4 py-2.5 rounded-xl shadow-sm transition duration-200 active:scale-95" title="Tham gia Nhóm Zalo">
                         <i class="fa-solid fa-comments"></i>
                         <span>Tham gia nhóm Zalo</span>
                     </a>
                     <div class="relative" id="sanPhamWrap">
-                        <button type="button" onclick="toggleSanPhamMenu(event)" id="sanPhamBtn" class="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-rose-500 hover:from-orange-600 hover:to-rose-600 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg ring-1 ring-white/30 transition duration-200 active:scale-95" title="Sản phẩm dịch vụ" aria-haspopup="true" aria-expanded="false">
-                            <i class="fa-solid fa-bag-shopping text-white"></i>
+                        <button type="button" onclick="toggleSanPhamMenu(event)" id="sanPhamBtn" class="inline-flex items-center gap-2 hdr-btn text-sm font-medium px-4 py-2.5 rounded-xl shadow-sm transition duration-200 active:scale-95" title="Sản phẩm dịch vụ" aria-haspopup="true" aria-expanded="false">
+                            <i class="fa-solid fa-bag-shopping text-orange-500"></i>
                             <span>Sản phẩm dịch vụ</span>
                             <i class="fa-solid fa-chevron-down text-[10px] transition-transform" id="sanPhamChevron"></i>
                         </button>
@@ -192,7 +202,7 @@
                             </button>
                         </div>
                     </div>
-                    <button type="button" onclick="openDvcModal()" class="inline-flex items-center gap-2 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg ring-1 ring-white/30 transition duration-200 active:scale-95" title="Dịch vụ công quốc gia">
+                    <button type="button" onclick="openDvcModal()" class="inline-flex items-center gap-2 hdr-btn-primary text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition duration-200 active:scale-95" title="Dịch vụ công quốc gia">
                         <i class="fa-solid fa-globe text-yellow-300"></i>
                         <span>Dịch vụ công quốc gia</span>
                     </button>
