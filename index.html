@@ -2803,5 +2803,79 @@
             try { sessionStorage.setItem('zaloFloatClosed', '1'); } catch (e) {}
         }
     </script>
+    <script>
+    // ====== Link chia sẻ trực tiếp tới từng cửa sổ (deep link) ======
+    // Khi mở một cửa sổ, địa chỉ trên trình duyệt tự thêm đuôi, ví dụ: .../#link-nop
+    // Copy địa chỉ đó gửi bạn bè -> họ mở là vào thẳng cửa sổ tương ứng.
+    (function () {
+        // Thứ tự từ thấp -> cao (cửa sổ nằm trên cùng sẽ quyết định đuôi link)
+        var MODALS = [
+            { id: 'dvcModal',          slug: 'dich-vu-cong',    open: function () { openDvcModal(); } },
+            { id: 'faqModal',          slug: 'hoi-dap',         open: function () { openFaqModal(); } },
+            { id: 'congVanModal',      slug: 'cong-van',        open: function () { openCongVanModal(); } },
+            { id: 'thienTaiModal',     slug: 'quy-thien-tai',   open: function () { openThienTaiModal(); } },
+            { id: 'mauBieuModal',      slug: 'mau-bieu',        open: function () { openMauBieuModal(); } },
+            { id: 'huongDanNopModal',  slug: 'huong-dan-nop',   open: function () { openHuongDanNopModal(); } },
+            { id: 'linkNopModal',      slug: 'link-nop',        open: function () { openLinkNopModal(); } },
+            { id: 'banCungModal',      slug: 'nop-ban-cung',    open: function () { openBanCungModal(); } },
+            { id: 'baoCaoModal',       slug: null,              open: null }, // dạng bao-cao-1 ... bao-cao-6
+            { id: 'mauPliModal',       slug: 'mau-01-pli',      open: function () { openMauPliModal(); } },
+            { id: 'hanNopModal',       slug: 'han-nop',         open: function () { openHanNopModal(); } },
+            { id: 'baoCaoOnlineModal', slug: null,              open: null }  // dạng bao-cao-1-online ...
+        ];
+
+        function el(id) { return document.getElementById(id); }
+        function isOpen(id) { var e = el(id); return !!e && !e.classList.contains('hidden'); }
+
+        function currentSlug() {
+            var top = null;
+            MODALS.forEach(function (m) { if (isOpen(m.id)) top = m; });
+            if (!top) return '';
+            if (top.id === 'baoCaoModal') return 'bao-cao-' + baoCaoCurrent;
+            if (top.id === 'baoCaoOnlineModal') return 'bao-cao-' + baoCaoCurrent + '-online';
+            return top.slug;
+        }
+
+        function syncHash() {
+            var slug = currentSlug();
+            var want = slug ? '#' + slug : '';
+            if (location.hash === want || (!want && !location.hash)) return;
+            try {
+                history.replaceState(null, '', location.pathname + location.search + want);
+            } catch (e) { /* mở file trực tiếp từ máy có thể không cho đổi địa chỉ */ }
+        }
+
+        function closeAll() {
+            MODALS.forEach(function (m) { var e = el(m.id); if (e) e.classList.add('hidden'); });
+        }
+
+        function openFromHash() {
+            var h = (location.hash || '').replace(/^#/, '');
+            if (!h) return;
+            var mm = h.match(/^bao-cao-([1-6])(-online)?$/);
+            closeAll();
+            try {
+                if (mm) {
+                    openBaoCaoModal(parseInt(mm[1], 10));
+                    if (mm[2]) openBaoCaoOnlineModal();
+                    return;
+                }
+                for (var i = 0; i < MODALS.length; i++) {
+                    if (MODALS[i].slug === h && MODALS[i].open) { MODALS[i].open(); return; }
+                }
+            } catch (err) { console.warn('Không mở được cửa sổ theo link:', err); }
+        }
+
+        // Theo dõi việc mở/đóng của từng cửa sổ để cập nhật đuôi link
+        var obs = new MutationObserver(syncHash);
+        MODALS.forEach(function (m) {
+            var e = el(m.id);
+            if (e) obs.observe(e, { attributes: true, attributeFilter: ['class'] });
+        });
+
+        window.addEventListener('hashchange', openFromHash);
+        window.addEventListener('load', function () { setTimeout(openFromHash, 0); });
+    })();
+    </script>
 </body>
 </html>
