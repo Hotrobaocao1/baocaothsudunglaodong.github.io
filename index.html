@@ -887,9 +887,14 @@
                     <span class="font-bold text-sm text-slate-800">1. Hướng dẫn nộp online</span>
                     <i class="fa-solid fa-chevron-right text-slate-400 text-xs ml-auto"></i>
                 </button>
+                <button type="button" onclick="openPcccBanCung()" class="w-full flex items-center gap-3 px-4 py-3.5 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50 transition text-left">
+                    <span class="w-10 h-10 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 flex items-center justify-center text-lg flex-shrink-0"><i class="fa-solid fa-file-signature"></i></span>
+                    <span class="font-bold text-sm text-slate-800">2. Hướng dẫn nộp bản cứng</span>
+                    <i class="fa-solid fa-chevron-right text-slate-400 text-xs ml-auto"></i>
+                </button>
                 <button type="button" onclick="openPcccMau()" class="w-full flex items-center gap-3 px-4 py-3.5 rounded-xl border border-slate-200 hover:border-violet-400 hover:bg-violet-50 transition text-left">
                     <span class="w-10 h-10 rounded-lg bg-violet-50 text-violet-700 border border-violet-200 flex items-center justify-center text-lg flex-shrink-0"><i class="fa-solid fa-download"></i></span>
-                    <span class="font-bold text-sm text-slate-800">2. Tải mẫu báo cáo</span>
+                    <span class="font-bold text-sm text-slate-800">3. Tải mẫu báo cáo</span>
                     <i class="fa-solid fa-chevron-right text-slate-400 text-xs ml-auto"></i>
                 </button>
             </div>
@@ -901,68 +906,90 @@
     </div>
 
     <div id="pcccHuongDanModal" class="hidden fixed inset-0 z-[60] overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full overflow-hidden border border-slate-200 my-8">
-            <div class="bg-gradient-to-r from-teal-700 to-emerald-700 px-6 py-4 flex items-center justify-between text-white border-b-2 border-emerald-300">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-5xl w-full overflow-hidden border border-slate-200 my-0 flex flex-col max-h-[calc(100dvh-2rem)]">
+            <div class="bg-gradient-to-r from-teal-700 to-emerald-700 px-4 py-2.5 flex items-center justify-between text-white border-b-2 border-emerald-300">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-xl flex-shrink-0"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
                     <h3 class="font-bold text-base sm:text-lg">Hướng dẫn cách nộp báo cáo PCCC cuối năm 2026 online</h3>
                 </div>
                 <button onclick="closePcccHuongDan()" class="text-emerald-100 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition flex-shrink-0" aria-label="Đóng"><i class="fa-solid fa-xmark text-xl"></i></button>
             </div>
-            <div class="p-4 sm:p-5 space-y-3 max-h-[70vh] overflow-y-auto text-sm text-slate-700 leading-relaxed">
-                <div class="flex gap-3 rounded-xl border border-slate-200 p-3">
-                    <span class="w-8 h-8 rounded-full bg-teal-600 text-white font-bold flex items-center justify-center flex-shrink-0">1</span>
+            <div class="p-3 grid grid-cols-1 md:grid-cols-2 gap-2 overflow-y-auto min-h-0 text-sm text-slate-700 leading-snug">
+                <div class="flex gap-2 rounded-lg border border-slate-200 p-2">
+                    <span class="w-6 h-6 text-xs rounded-full bg-teal-600 text-white font-bold flex items-center justify-center flex-shrink-0">1</span>
                     <div class="min-w-0">
                         <div class="font-bold text-slate-800">Bước 1</div>
                         <p>Truy cập website khai báo phiếu thu thập thông tin cơ sở tại địa chỉ:</p>
                         <a href="https://thuthapdulieu.csdlcbcs.vn/auth/login" target="_blank" rel="noopener noreferrer" class="font-semibold text-blue-700 hover:text-blue-900 underline underline-offset-2 break-all">https://thuthapdulieu.csdlcbcs.vn/auth/login</a>
                     </div>
                 </div>
-                <div class="flex gap-3 rounded-xl border border-slate-200 p-3">
-                    <span class="w-8 h-8 rounded-full bg-teal-600 text-white font-bold flex items-center justify-center flex-shrink-0">2</span>
+                <div class="flex gap-2 rounded-lg border border-slate-200 p-2">
+                    <span class="w-6 h-6 text-xs rounded-full bg-teal-600 text-white font-bold flex items-center justify-center flex-shrink-0">2</span>
                     <div><div class="font-bold text-slate-800">Bước 2</div>
                         <p>Đăng nhập bằng mã thông tin cơ sở và mật khẩu đã được cán bộ quản lý địa bàn cung cấp (liên hệ cán bộ Công an PCCC trên địa bàn của mình để xin thông tin đăng nhập).</p></div>
                 </div>
-                <div class="flex gap-3 rounded-xl border border-slate-200 p-3">
-                    <span class="w-8 h-8 rounded-full bg-teal-600 text-white font-bold flex items-center justify-center flex-shrink-0">3</span>
+                <div class="flex gap-2 rounded-lg border border-slate-200 p-2">
+                    <span class="w-6 h-6 text-xs rounded-full bg-teal-600 text-white font-bold flex items-center justify-center flex-shrink-0">3</span>
                     <div><div class="font-bold text-slate-800">Bước 3</div>
                         <p>Sau khi đăng nhập, chọn mục <strong>“Chỉnh sửa thông tin”</strong>, tiếp tục chọn trường thông tin thứ 3 <strong>“Công tác PCCC, CNCH”</strong>.</p></div>
                 </div>
-                <div class="flex gap-3 rounded-xl border border-slate-200 p-3">
-                    <span class="w-8 h-8 rounded-full bg-teal-600 text-white font-bold flex items-center justify-center flex-shrink-0">4</span>
+                <div class="flex gap-2 rounded-lg border border-slate-200 p-2">
+                    <span class="w-6 h-6 text-xs rounded-full bg-teal-600 text-white font-bold flex items-center justify-center flex-shrink-0">4</span>
                     <div><div class="font-bold text-slate-800">Bước 4</div>
                         <p>Tìm đến phần thứ 6 có tên <strong>“Báo cáo kết quả thực hiện công tác PCCC và CNCH của cơ sở”</strong>.</p></div>
                 </div>
-                <div class="flex gap-3 rounded-xl border border-slate-200 p-3">
-                    <span class="w-8 h-8 rounded-full bg-teal-600 text-white font-bold flex items-center justify-center flex-shrink-0">5</span>
+                <div class="flex gap-2 rounded-lg border border-slate-200 p-2">
+                    <span class="w-6 h-6 text-xs rounded-full bg-teal-600 text-white font-bold flex items-center justify-center flex-shrink-0">5</span>
                     <div><div class="font-bold text-slate-800">Bước 5</div>
                         <p>Chọn chức năng <strong>“Thêm dòng mới”</strong> để cập nhật báo cáo.</p></div>
                 </div>
-                <div class="flex gap-3 rounded-xl border border-slate-200 p-3">
-                    <span class="w-8 h-8 rounded-full bg-teal-600 text-white font-bold flex items-center justify-center flex-shrink-0">6</span>
+                <div class="flex gap-2 rounded-lg border border-slate-200 p-2">
+                    <span class="w-6 h-6 text-xs rounded-full bg-teal-600 text-white font-bold flex items-center justify-center flex-shrink-0">6</span>
                     <div><div class="font-bold text-slate-800">Bước 6</div>
                         <p>Chọn ngày báo cáo, sau đó nhấn <strong>“Tải lên”</strong> để đính kèm báo cáo đã chuẩn bị.</p>
-                        <p class="mt-2 inline-flex items-start gap-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 px-3 py-2 text-xs font-semibold"><i class="fa-solid fa-triangle-exclamation mt-0.5"></i><span>Lưu ý: File báo cáo tải lên phải ở định dạng PDF.</span></p></div>
+                        <p class="mt-1 inline-flex items-start gap-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 px-2 py-1 text-xs font-semibold"><i class="fa-solid fa-triangle-exclamation mt-0.5"></i><span>Lưu ý: File báo cáo tải lên phải ở định dạng PDF.</span></p></div>
                 </div>
-                <div class="flex gap-3 rounded-xl border border-slate-200 p-3">
-                    <span class="w-8 h-8 rounded-full bg-teal-600 text-white font-bold flex items-center justify-center flex-shrink-0">7</span>
+                <div class="flex gap-2 rounded-lg border border-slate-200 p-2">
+                    <span class="w-6 h-6 text-xs rounded-full bg-teal-600 text-white font-bold flex items-center justify-center flex-shrink-0">7</span>
                     <div><div class="font-bold text-slate-800">Bước 7</div>
                         <p>Sau khi tải báo cáo thành công, chọn <strong>“Lưu”</strong> để lưu thông tin vừa cập nhật.</p></div>
                 </div>
-                <div class="flex gap-3 rounded-xl border border-slate-200 p-3">
-                    <span class="w-8 h-8 rounded-full bg-teal-600 text-white font-bold flex items-center justify-center flex-shrink-0">8</span>
+                <div class="flex gap-2 rounded-lg border border-slate-200 p-2">
+                    <span class="w-6 h-6 text-xs rounded-full bg-teal-600 text-white font-bold flex items-center justify-center flex-shrink-0">8</span>
                     <div><div class="font-bold text-slate-800">Bước 8</div>
                         <p>Quay trở lại trang chủ hệ thống, nhấn <strong>“Gửi phiếu”</strong> để hoàn tất thao tác gửi báo cáo.</p></div>
                 </div>
-                <div class="rounded-xl bg-violet-50 border border-violet-200 p-3 flex flex-wrap items-center justify-between gap-3">
+                <div class="rounded-lg border border-teal-200 bg-teal-50 p-2 flex items-center">
+                    <a href="https://thuvienphapluat.vn/phap-luat/ho-tro-phap-luat/02-cach-nop-bao-cao-pccc-6-thang-cuoi-nam-2026-ra-sao-mau-nop-bao-cao-pccc-6-thang-cuoi-nam-2026-nh-305449.html" target="_blank" rel="noopener noreferrer" class="font-semibold text-blue-700 hover:text-blue-900 underline underline-offset-2">Xem thêm hướng dẫn tại đây <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></a>
+                </div>
+                <div class="rounded-lg bg-violet-50 border border-violet-200 p-2 flex flex-wrap items-center justify-between gap-2">
                     <span class="font-semibold text-violet-800 text-sm">Chưa có mẫu báo cáo để nộp?</span>
                     <button type="button" onclick="closePcccHuongDan(true); openPcccMau()" class="px-4 py-2 bg-violet-600 hover:bg-violet-700 text-white rounded-xl text-xs font-bold transition shadow flex items-center gap-1.5 active:scale-95">
                         <i class="fa-solid fa-download"></i><span>Tải mẫu báo cáo tại đây</span>
                     </button>
                 </div>
             </div>
-            <div class="bg-slate-50 px-6 py-3 border-t border-slate-200 flex flex-wrap justify-between items-center gap-2">
+            <div class="bg-slate-50 px-4 py-2 border-t border-slate-200 flex flex-wrap justify-between items-center gap-2">
                 <button onclick="closePcccHuongDan()" class="px-4 py-2 bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 rounded-xl text-xs font-bold transition flex items-center gap-1.5"><i class="fa-solid fa-arrow-left"></i> Quay lại</button>
+                <span class="text-xs text-slate-500 font-medium">Hỗ trợ CKS - HĐĐT: <strong>0904 594 883</strong></span>
+            </div>
+        </div>
+    </div>
+
+    <div id="pcccBanCungModal" class="hidden fixed inset-0 z-[60] overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden border border-slate-200 my-8">
+            <div class="bg-gradient-to-r from-blue-700 to-indigo-800 px-6 py-4 flex items-center justify-between text-white border-b-2 border-blue-300">
+                <div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-xl flex-shrink-0"><i class="fa-solid fa-file-signature"></i></span><h3 class="font-bold text-base sm:text-lg">Hướng dẫn nộp bản cứng</h3></div>
+                <button onclick="closePcccBanCung()" class="text-blue-100 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition" aria-label="Đóng"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div class="p-5 space-y-4 max-h-[70vh] overflow-y-auto text-sm text-slate-700 leading-relaxed">
+                <p class="rounded-xl bg-blue-50 border border-blue-200 p-4 text-blue-900 font-bold italic">Nộp tại UBND cấp xã, cơ quan Công an, cơ quan chuyên môn về xây dựng trực tiếp quản lý.</p>
+                <p>Người đứng đầu cơ sở hoặc người được phân công thực hiện kiểm tra về phòng cháy, chữa cháy tại cơ sở nộp báo cáo PCCC 6 tháng cuối năm 2026 đến Ủy ban nhân dân cấp xã, cơ quan Công an, cơ quan chuyên môn về xây dựng trực tiếp quản lý.</p>
+                <p class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-amber-900"><i class="fa-regular fa-calendar mr-2"></i>Hạn nộp: trước ngày <strong>15/12/2026</strong> (thứ Ba).</p>
+                <button type="button" onclick="openPcccMau()" class="px-4 py-2 bg-violet-600 hover:bg-violet-700 text-white rounded-xl text-xs font-bold transition shadow inline-flex items-center gap-2"><i class="fa-solid fa-download"></i> Tải mẫu báo cáo tại đây</button>
+            </div>
+            <div class="bg-slate-50 px-6 py-3 border-t border-slate-200 flex flex-wrap justify-between items-center gap-2">
+                <button onclick="closePcccBanCung()" class="px-4 py-2 bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 rounded-xl text-xs font-bold transition"><i class="fa-solid fa-arrow-left"></i> Quay lại</button>
                 <span class="text-xs text-slate-500 font-medium">Hỗ trợ CKS - HĐĐT: <strong>0904 594 883</strong></span>
             </div>
         </div>
@@ -3058,23 +3085,27 @@
         function closePcccModal() { _pcccHide('pcccModal'); }
         function openPcccHuongDan() { _pcccHide('pcccModal'); _pcccShow('pcccHuongDanModal'); }
         function closePcccHuongDan(skipParent) { _pcccHide('pcccHuongDanModal'); if (!skipParent) _pcccShow('pcccModal'); }
-        function openPcccMau() { _pcccHide('pcccModal'); _pcccShow('pcccMauModal'); }
+        function openPcccBanCung() { _pcccHide('pcccModal'); _pcccShow('pcccBanCungModal'); }
+        function closePcccBanCung() { _pcccHide('pcccBanCungModal'); _pcccShow('pcccModal'); }
+        function openPcccMau() { _pcccHide('pcccModal'); _pcccHide('pcccBanCungModal'); _pcccShow('pcccMauModal'); }
         function closePcccMau() { _pcccHide('pcccMauModal'); _pcccShow('pcccModal'); }
         function downloadPcccMau(i) {
             var f = PCCC_MAU_FILES[i];
             saveFileForViewer(f.name, b64ToBytes(f.b64));
         }
-        ['pcccModal', 'pcccHuongDanModal', 'pcccMauModal'].forEach(function (id) {
+        ['pcccModal', 'pcccHuongDanModal', 'pcccBanCungModal', 'pcccMauModal'].forEach(function (id) {
             document.getElementById(id).addEventListener('click', function (e) {
                 if (e.target !== this) return;
                 if (id === 'pcccModal') closePcccModal();
                 else if (id === 'pcccHuongDanModal') closePcccHuongDan();
+                else if (id === 'pcccBanCungModal') closePcccBanCung();
                 else closePcccMau();
             });
         });
         document.addEventListener('keydown', function (e) {
             if (e.key !== 'Escape') return;
             if (!document.getElementById('pcccHuongDanModal').classList.contains('hidden')) closePcccHuongDan(true);
+            else if (!document.getElementById('pcccBanCungModal').classList.contains('hidden')) closePcccBanCung();
             else if (!document.getElementById('pcccMauModal').classList.contains('hidden')) closePcccMau();
             else closePcccModal();
         });
@@ -3119,6 +3150,7 @@
             { id: 'baoCaoOnlineModal', slug: null,              open: null }, // dạng bao-cao-1-online ...
             { id: 'pcccModal',         slug: 'bao-cao-pccc',   open: function () { openPcccModal(); } },
             { id: 'pcccHuongDanModal', slug: 'pccc-huong-dan', open: function () { openPcccHuongDan(); } },
+            { id: 'pcccBanCungModal', slug: 'pccc-ban-cung', open: function () { openPcccBanCung(); } },
             { id: 'pcccMauModal',      slug: 'pccc-mau',       open: function () { openPcccMau(); } }
         ];
 
