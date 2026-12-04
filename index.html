@@ -892,9 +892,14 @@
                     <span class="font-bold text-sm text-slate-800">2. Hướng dẫn nộp bản cứng</span>
                     <i class="fa-solid fa-chevron-right text-slate-400 text-xs ml-auto"></i>
                 </button>
+                <button type="button" onclick="openPcccQuyDinh()" class="w-full flex items-center gap-3 px-4 py-3.5 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-amber-50 transition text-left">
+                    <span class="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center text-lg flex-shrink-0"><i class="fa-solid fa-clipboard-check"></i></span>
+                    <span class="font-bold text-sm text-slate-800">3. Quy định thực hiện kiểm tra phòng cháy chữa cháy</span>
+                    <i class="fa-solid fa-chevron-right text-slate-400 text-xs ml-auto"></i>
+                </button>
                 <button type="button" onclick="openPcccMau()" class="w-full flex items-center gap-3 px-4 py-3.5 rounded-xl border border-slate-200 hover:border-violet-400 hover:bg-violet-50 transition text-left">
                     <span class="w-10 h-10 rounded-lg bg-violet-50 text-violet-700 border border-violet-200 flex items-center justify-center text-lg flex-shrink-0"><i class="fa-solid fa-download"></i></span>
-                    <span class="font-bold text-sm text-slate-800">3. Tải mẫu báo cáo</span>
+                    <span class="font-bold text-sm text-slate-800">4. Tải mẫu báo cáo</span>
                     <i class="fa-solid fa-chevron-right text-slate-400 text-xs ml-auto"></i>
                 </button>
             </div>
@@ -990,6 +995,22 @@
             </div>
             <div class="bg-slate-50 px-6 py-3 border-t border-slate-200 flex flex-wrap justify-between items-center gap-2">
                 <button onclick="closePcccBanCung()" class="px-4 py-2 bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 rounded-xl text-xs font-bold transition"><i class="fa-solid fa-arrow-left"></i> Quay lại</button>
+                <span class="text-xs text-slate-500 font-medium">Hỗ trợ CKS - HĐĐT: <strong>0904 594 883</strong></span>
+            </div>
+        </div>
+    </div>
+
+    <div id="pcccQuyDinhModal" class="hidden fixed inset-0 z-[60] overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden border border-slate-200 my-8">
+            <div class="bg-gradient-to-r from-amber-700 to-orange-800 px-6 py-4 flex items-center justify-between text-white border-b-2 border-amber-300">
+                <div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-xl flex-shrink-0"><i class="fa-solid fa-clipboard-check"></i></span><h3 class="font-bold text-base sm:text-lg">Quy định thực hiện kiểm tra phòng cháy chữa cháy</h3></div>
+                <button type="button" onclick="closePcccQuyDinh()" class="text-amber-100 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition" aria-label="Đóng"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div class="p-5 max-h-[70vh] overflow-y-auto text-sm text-slate-700 leading-relaxed">
+                <p class="rounded-xl bg-amber-50 border border-amber-200 p-4">Theo quy định người đứng đầu cơ sở hoặc người được phân công thực hiện kiểm tra về phòng cháy, chữa cháy tại cơ sở kiểm tra định kỳ <strong>06 tháng một lần</strong> đối với cơ sở thuộc <strong>Phụ lục II</strong> <a href="https://docs.google.com/document/d/1rJXE_zWnGOmRBJaYtLqP5LGWR0QTYw0h/edit" target="_blank" rel="noopener noreferrer" class="font-bold text-blue-700 underline hover:text-blue-900">(Xem ở đây)</a>.<br><span class="inline-block mt-2">Kèm theo <a href="https://thuvienphapluat.vn/van-ban/Tai-nguyen-Moi-truong/Nghi-dinh-105-2025-ND-CP-huong-dan-Luat-Phong-chay-chua-chay-va-cuu-nan-cuu-ho-657317.aspx?anchor=loai_1" target="_blank" rel="noopener noreferrer" class="font-bold text-blue-700 underline hover:text-blue-900">Nghị định 105/2025/NĐ-CP</a></span></p>
+            </div>
+            <div class="bg-slate-50 px-6 py-3 border-t border-slate-200 flex flex-wrap justify-between items-center gap-2">
+                <button type="button" onclick="closePcccQuyDinh()" class="px-4 py-2 bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 rounded-xl text-xs font-bold transition"><i class="fa-solid fa-arrow-left"></i> Quay lại</button>
                 <span class="text-xs text-slate-500 font-medium">Hỗ trợ CKS - HĐĐT: <strong>0904 594 883</strong></span>
             </div>
         </div>
@@ -3087,18 +3108,21 @@
         function closePcccHuongDan(skipParent) { _pcccHide('pcccHuongDanModal'); if (!skipParent) _pcccShow('pcccModal'); }
         function openPcccBanCung() { _pcccHide('pcccModal'); _pcccShow('pcccBanCungModal'); }
         function closePcccBanCung() { _pcccHide('pcccBanCungModal'); _pcccShow('pcccModal'); }
+        function openPcccQuyDinh() { _pcccHide('pcccModal'); _pcccShow('pcccQuyDinhModal'); }
+        function closePcccQuyDinh() { _pcccHide('pcccQuyDinhModal'); _pcccShow('pcccModal'); }
         function openPcccMau() { _pcccHide('pcccModal'); _pcccHide('pcccBanCungModal'); _pcccShow('pcccMauModal'); }
         function closePcccMau() { _pcccHide('pcccMauModal'); _pcccShow('pcccModal'); }
         function downloadPcccMau(i) {
             var f = PCCC_MAU_FILES[i];
             saveFileForViewer(f.name, b64ToBytes(f.b64));
         }
-        ['pcccModal', 'pcccHuongDanModal', 'pcccBanCungModal', 'pcccMauModal'].forEach(function (id) {
+        ['pcccModal', 'pcccHuongDanModal', 'pcccBanCungModal', 'pcccQuyDinhModal', 'pcccMauModal'].forEach(function (id) {
             document.getElementById(id).addEventListener('click', function (e) {
                 if (e.target !== this) return;
                 if (id === 'pcccModal') closePcccModal();
                 else if (id === 'pcccHuongDanModal') closePcccHuongDan();
                 else if (id === 'pcccBanCungModal') closePcccBanCung();
+                else if (id === 'pcccQuyDinhModal') closePcccQuyDinh();
                 else closePcccMau();
             });
         });
@@ -3106,6 +3130,7 @@
             if (e.key !== 'Escape') return;
             if (!document.getElementById('pcccHuongDanModal').classList.contains('hidden')) closePcccHuongDan(true);
             else if (!document.getElementById('pcccBanCungModal').classList.contains('hidden')) closePcccBanCung();
+            else if (!document.getElementById('pcccQuyDinhModal').classList.contains('hidden')) closePcccQuyDinh();
             else if (!document.getElementById('pcccMauModal').classList.contains('hidden')) closePcccMau();
             else closePcccModal();
         });
@@ -3151,6 +3176,7 @@
             { id: 'pcccModal',         slug: 'bao-cao-pccc',   open: function () { openPcccModal(); } },
             { id: 'pcccHuongDanModal', slug: 'pccc-huong-dan', open: function () { openPcccHuongDan(); } },
             { id: 'pcccBanCungModal', slug: 'pccc-ban-cung', open: function () { openPcccBanCung(); } },
+            { id: 'pcccQuyDinhModal', slug: 'pccc-quy-dinh', open: function () { openPcccQuyDinh(); } },
             { id: 'pcccMauModal',      slug: 'pccc-mau',       open: function () { openPcccMau(); } }
         ];
 
