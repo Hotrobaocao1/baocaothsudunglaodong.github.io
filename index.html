@@ -2698,7 +2698,7 @@
                         + '</ul></span></li></ol>'
                 } }
             },
-            4: {}, 5: {}, 6: {}
+            4: {"Hà Nội": {"nopInfo": {"title": "Danh sách nộp báo cáo y tế lao động - Hà Nội", "label": "Xem danh sách", "html": "<div class=\"space-y-2\"><div class=\"flex items-center justify-between gap-3 border border-slate-200 rounded-xl p-3\"><span class=\"font-semibold text-slate-800\">Phường Ô Chợ Dừa</span><a href=\"https://script.google.com/macros/s/AKfycbxEop4X2FSIdnXAPpn_agHFK_KQOyNR5S9cxiFzTdSxtbM4BYfd3ZgUMHsBUQxVBWF4mw/exec?zarsrc=1303&amp;utm_source=zalo&amp;utm_medium=zalo&amp;utm_campaign=zalo\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"shrink-0 px-3 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-xs font-semibold\"><i class=\"fa-solid fa-arrow-up-right-from-square mr-1\"></i>Nộp ngay</a></div><div class=\"flex items-center justify-between gap-3 border border-slate-200 rounded-xl p-3\"><span class=\"font-semibold text-slate-800\">Phường Thanh Xuân</span><a href=\"https://docs.google.com/forms/d/e/1FAIpQLSdeD4Ns1ljqEmngBy6lrXVjUr-9O48SGKefi4k2c08KXqDTyA/formResponse\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"shrink-0 px-3 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-xs font-semibold\"><i class=\"fa-solid fa-arrow-up-right-from-square mr-1\"></i>Nộp ngay</a></div></div>"}}}, 5: {}, 6: {}
         };
         function openBaoCaoOnlineModal() {
             document.getElementById('baoCaoOnlineSub').textContent = BAO_CAO_TITLES[baoCaoCurrent] || '';
@@ -2727,7 +2727,7 @@
                 .sort(function(a, b) { return (Number(b.has) - Number(a.has)) || (a.idx - b.idx); });
             const nopBtn = function(d, prov) {
                 if (d.nopInfo) {
-                    return '<button type="button" data-prov="' + prov + '" onclick="openBaoCaoOnlineInfo(this.dataset.prov)" class="px-3.5 py-1.5 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-xs font-semibold shadow-2xs transition flex items-center gap-1.5 active:scale-95"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>Nộp ngay</span></button>';
+                    return '<button type="button" data-prov="' + prov + '" onclick="openBaoCaoOnlineInfo(this.dataset.prov)" class="px-3.5 py-1.5 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-xs font-semibold shadow-2xs transition flex items-center gap-1.5 active:scale-95"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>' + (d.nopInfo.label || 'Nộp ngay') + '</span></button>';
                 }
                 return btn(d.nop, 'Nộp ngay', 'fa-arrow-up-right-from-square', 'bg-teal-600 hover:bg-teal-700');
             };
