@@ -3236,6 +3236,9 @@
         }
 
         // Theo dõi việc mở/đóng của từng cửa sổ để cập nhật đuôi link
+        // Khôi phục trạng thái từ URL ngay khi mã và DOM đã sẵn sàng.
+        // Không chờ load (các tài nguyên ngoài có thể tải chậm).
+        openFromHash();
         var obs = new MutationObserver(syncHash);
         MODALS.forEach(function (m) {
             var e = el(m.id);
@@ -3243,7 +3246,7 @@
         });
 
         window.addEventListener('hashchange', openFromHash);
-        window.addEventListener('load', function () { setTimeout(openFromHash, 0); });
+
     })();
     </script>
 </body>
