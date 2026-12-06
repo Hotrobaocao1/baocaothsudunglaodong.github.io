@@ -1380,7 +1380,7 @@
         // Dữ liệu 34 Sở Nội vụ các tỉnh thành
         const RAW_DATA = [
             {"stt": 1, "province": "An Giang", "address": "Số 09 Mạc Đĩnh Chi, phường Rạch Giá, tỉnh An Giang", "phone": "02973.866398", "email": "snvtagiang.snv@angiang.gov.vn"},
-            {"stt": 2, "province": "Bắc Ninh", "address": "Tầng 2-3-4-5 Nhà A, Khu liên cơ quan tỉnh Bắc Ninh, Quảng trường 3/2, phường Bắc Giang, tỉnh Bắc Ninh", "phone": "02043.854.350", "email": "snv@bacninh.gov.vn"},
+            {"stt": 2, "province": "Bắc Ninh", "address": "Tầng 2-3-4-5 Nhà A, Khu liên cơ quan tỉnh Bắc Ninh, Quảng trường 3/2, phường Bắc Giang, tỉnh Bắc Ninh", "phone": "02043.854.350", "email": "snv@bacninh.gov.vn", "emailAlt": "snvbacninh@gmail.com"},
             {"stt": 3, "province": "Cà Mau", "address": "số 91-93 đường Lý Thường Kiệt, Phường Tân Thành, tỉnh Cà Mau", "phone": "(0290) 3831.603", "email": "snv.bbt@camau.gov.vn"},
             {"stt": 4, "province": "Cao Bằng", "address": "Tầng 7, 8, 9, tòa B, Trụ sở làm việc các sở, ban, ngành tỉnh Cao Bằng, khu đô thị mới, phường Thục Phán, tỉnh Cao Bằng", "phone": "0206.3852.422", "email": "sonoivu@caobang.gov.vn"},
             {"stt": 5, "province": "Cần Thơ", "address": "51 Lý Tự Trọng, Phường Ninh Kiều, Thành phố Cần Thơ", "phone": "0292.3820.715", "email": "sonv@cantho.gov.vn"},
@@ -2061,7 +2061,7 @@
                 }
 
                 if (rawKw) {
-                    const fullText = `${item.province} ${item.address} ${item.phone} ${item.email}`.toLowerCase();
+                    const fullText = `${item.province} ${item.address} ${item.phone} ${item.email} ${item.emailAlt || ""}`.toLowerCase();
                     const fullTextNoTone = removeVietnameseTones(fullText);
                     const matchDirect = fullText.includes(rawKw);
                     const matchNoTone = fullTextNoTone.includes(kwNoTone);
@@ -2179,6 +2179,7 @@
                                     ${item.email ? item.email : '<em class="text-slate-400 font-normal">Chưa cập nhật</em>'}
                                 </span>
                             </div>
+                            ${item.emailAlt ? `<div class="flex items-center gap-2.5 text-slate-600"><i class="fa-solid fa-envelope text-amber-500 flex-shrink-0"></i><span class="font-medium text-slate-700">hoặc <a href="mailto:${item.emailAlt}" class="hover:underline break-all">${item.emailAlt}</a></span></div>` : ""}
                             ${renderTiepDan(item, false)}
                         </div>
                     </div>
@@ -2247,6 +2248,7 @@
                                 <i class="fa-regular fa-envelope text-xs text-amber-500"></i> ${item.email}
                             </a>
                         ` : '<span class="text-slate-400 italic text-xs">Chưa có</span>'}
+                        ${item.emailAlt ? `<div class="mt-1 text-amber-600">hoặc <a href="mailto:${item.emailAlt}" class="hover:underline">${item.emailAlt}</a></div>` : ""}
                     </td>
                     <td class="py-3.5 px-4 text-center no-print">
                         <div class="flex items-center justify-center gap-1.5">
