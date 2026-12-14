@@ -379,6 +379,15 @@
                         <i class="fa-solid fa-folder-open"></i> <span>Mở danh sách</span>
                     </button>
                 </div>
+                <div id="baoCaoYTeFbBox" class="hidden border border-blue-200 hover:border-blue-400 bg-blue-50/50 rounded-xl p-3.5 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <div class="font-bold text-slate-800 text-sm"><i class="fa-brands fa-facebook text-blue-600 mr-1.5"></i>Xem Link nộp tổng hợp các tỉnh thành trên Facebook:</div>
+                        <a href="https://www.facebook.com/share/p/1MxBCsXBty/" target="_blank" rel="noopener noreferrer" class="text-[11px] text-blue-600 hover:underline break-all">https://www.facebook.com/share/p/1MxBCsXBty/</a>
+                    </div>
+                    <a href="https://www.facebook.com/share/p/1MxBCsXBty/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shadow-2xs transition inline-flex items-center justify-center gap-1.5 active:scale-95 flex-shrink-0 self-end sm:self-auto">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> <span>Xem ngay</span>
+                    </a>
+                </div>
                 <div id="baoCaoATVSLDGuideBox" class="hidden border border-teal-200 bg-teal-50/50 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                     <div class="min-w-0">
                         <div class="text-xs font-bold text-teal-900 flex items-center gap-2"><i class="fa-solid fa-book-open text-teal-600"></i><span>Hướng dẫn nộp BÁO CÁO CÔNG TÁC AN TOÀN VỆ SINH LAO ĐỘNG</span></div>
@@ -1027,7 +1036,7 @@
                 <button type="button" onclick="closePcccQuyDinh()" class="text-amber-100 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition" aria-label="Đóng"><i class="fa-solid fa-xmark text-xl"></i></button>
             </div>
             <div class="p-5 max-h-[70vh] overflow-y-auto text-sm text-slate-700 leading-relaxed">
-                <p class="rounded-xl bg-amber-50 border border-amber-200 p-4">Theo quy định người đứng đầu cơ sở hoặc người được phân công thực hiện kiểm tra về phòng cháy, chữa cháy tại cơ sở kiểm tra định kỳ <strong>06 tháng một lần</strong> đối với cơ sở thuộc <strong>Phụ lục II</strong> <a href="https://docs.google.com/document/d/1rJXE_zWnGOmRBJaYtLqP5LGWR0QTYw0h/edit" target="_blank" rel="noopener noreferrer" class="font-bold text-blue-700 underline hover:text-blue-900">(Xem ở đây)</a>.<br><span class="inline-block mt-2">Kèm theo <a href="https://thuvienphapluat.vn/van-ban/Tai-nguyen-Moi-truong/Nghi-dinh-105-2025-ND-CP-huong-dan-Luat-Phong-chay-chua-chay-va-cuu-nan-cuu-ho-657317.aspx?anchor=loai_1" target="_blank" rel="noopener noreferrer" class="font-bold text-blue-700 underline hover:text-blue-900">Nghị định 105/2025/NĐ-CP</a></span></p>
+                <p class="rounded-xl bg-amber-50 border border-amber-200 p-4">Theo quy định người đứng đầu cơ sở hoặc người được phân công thực hiện kiểm tra về phòng cháy, chữa cháy tại cơ sở kiểm tra định kỳ <strong>06 tháng một lần</strong> đối với cơ sở thuộc <strong>Phụ lục II</strong> <a href="https://docs.google.com/document/d/1rJXE_zWnGOmRBJaYtLqP5LGWR0QTYw0h/edit" target="_blank" rel="noopener noreferrer" class="font-bold text-blue-700 underline hover:text-blue-900">(Xem ở đây)</a>.<br><span class="inline-block mt-2">Kèm theo <a href="https://thuvienphapluat.vn/van-ban/Tai-nguyen-Moi-truong/Nghi-dinh-105-2025-ND-CP-huong-dan-Luat-Phong-chay-chua-chay-va-cuu-nan-cuu-ho-657317.aspx?anchor=loai_1" target="_blank" rel="noopener noreferrer" class="font-bold text-blue-700 underline hover:text-blue-900">Nghị định 105/2025/NĐ-CP</a></span><span class="block mt-2">Những trường hợp nào phải nộp báo cáo: <a href="https://www.facebook.com/share/p/1K9WZHfovb/" target="_blank" rel="noopener noreferrer" class="text-blue-700 font-bold underline">Xem tại đây</a></span></p>
             </div>
             <div class="bg-slate-50 px-6 py-3 border-t border-slate-200 flex flex-wrap justify-between items-center gap-2">
                 <button type="button" onclick="closePcccQuyDinh()" class="px-4 py-2 bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 rounded-xl text-xs font-bold transition"><i class="fa-solid fa-arrow-left"></i> Quay lại</button>
@@ -2596,6 +2605,7 @@
             const isTaiNanDoc = (i === 3);
             const isYTeDoc = (i === 4);
             const isBienDongDoc = (i === 1);
+            document.getElementById('baoCaoYTeFbBox').classList.toggle('hidden', i !== 4);
             const dlCard = document.getElementById('baoCaoDownloadCard');
             const dlIcon = document.getElementById('baoCaoFileIcon');
             const dlTitle = document.getElementById('baoCaoFileTitle');
